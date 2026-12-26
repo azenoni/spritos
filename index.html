@@ -248,6 +248,25 @@
       color: rgba(240,255,232,0.85);
     }
 
+    /* ── VARIATIONS ── */
+    .variation-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .variation-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: 2.2rem;
+      letter-spacing: 0.05em;
+      line-height: 1;
+      color: var(--lime);
+      margin-bottom: 12px;
+    }
+    .variation-mix { font-size: 0.78rem; line-height: 1.7; color: var(--teal); margin-bottom: 8px; }
+    @media (max-width: 700px) { .variation-grid { grid-template-columns: 1fr; } }
+
     /* ── MANIFESTO ── */
     .manifesto {
       position: relative;
@@ -537,8 +556,8 @@
       </div>
       <div class="card">
         <div class="card-num">06</div>
-        <div class="card-title">Drink &amp; Repeat</div>
-        <div class="card-body">Sip, smile, and repeat. Share with friends or don't — the Spritos judges no one. This is your moment.</div>
+        <div class="card-title">Sip &amp; Savor</div>
+        <div class="card-body">Take it slow, smile, and share with friends. Have a water between rounds. The best Spritos is the one you remember.</div>
       </div>
     </div>
   </section>
@@ -577,6 +596,36 @@
       </svg>
     </div>
   </div>
+
+  <div class="divider"></div>
+
+  <!-- VARIATIONS -->
+  <section>
+    <p class="section-label">// The Extended Family</p>
+    <h2 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,7vw,5rem);letter-spacing:0.05em;line-height:1;">Same Love<br><span style="color:var(--lime)">Different Story</span></h2>
+    <div class="variation-grid">
+      <div class="card">
+        <h3 class="variation-name">The Frozen</h3>
+        <p class="variation-mix">Sprite ice cubes + Tito's + a splash of Sprite</p>
+        <p class="card-body">Freeze Sprite in an ice cube tray overnight, then blend the cubes with Tito's. Stir in the splash of Sprite at the end, because fizz and blenders don't mix.</p>
+      </div>
+      <div class="card">
+        <h3 class="variation-name">The Cranberry</h3>
+        <p class="variation-mix">Sprite + Tito's + a splash of cranberry juice</p>
+        <p class="card-body">Build a regular Spritos and float the cranberry on top. It turns pink, it looks expensive, and it is neither difficult nor expensive.</p>
+      </div>
+      <div class="card">
+        <h3 class="variation-name">The Zero</h3>
+        <p class="variation-mix">Sprite Zero + Tito's + extra lime</p>
+        <p class="card-body">All of the fizz, none of the sugar. Same ratio, same ice, same love story.</p>
+      </div>
+      <div class="card">
+        <h3 class="variation-name">The Nopritos</h3>
+        <p class="variation-mix">Sprite + lots of lime + a few mint leaves</p>
+        <p class="card-body">No vodka, no problem. For designated drivers, the under-21 crowd, and anyone with plans tomorrow.</p>
+      </div>
+    </div>
+  </section>
 
   <div class="divider"></div>
 
@@ -624,9 +673,9 @@
 
   <!-- FOOTER -->
   <footer>
-    <p class="legal-age">For ages <span>21+</span> only. Never drink and drive.</p>
-    <p>Made with <span>♥</span> and a very full glass &nbsp;|&nbsp; <span>SPRITOS™</span> &nbsp;|&nbsp; Drink Responsibly</p>
-    <p style="margin-top:12px;font-size:0.55rem;color:rgba(240,255,232,0.35);max-width:600px;margin-left:auto;margin-right:auto;line-height:1.8;">This site is not affiliated with, endorsed by, or sponsored by Sprite, Tito's Handmade Vodka, or their parent companies. All brand names are the property of their respective owners.</p>
+    <p class="legal-age">Drinks with vodka are for ages <span>21+</span> only. Never drink and drive.</p>
+    <p>Made with <span>♥</span> and a very full glass &nbsp;|&nbsp; <span>SPRITOS</span> &nbsp;|&nbsp; Drink Responsibly</p>
+    <p style="margin-top:12px;font-size:0.75rem;letter-spacing:0.03em;text-transform:none;color:rgba(240,255,232,0.75);max-width:600px;margin-left:auto;margin-right:auto;line-height:1.8;">This site is not affiliated with, endorsed by, or sponsored by Sprite, Tito's Handmade Vodka, or their parent companies. All brand names are the property of their respective owners.</p>
   </footer>
 
   <script>
