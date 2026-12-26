@@ -4,6 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>SPRITOS — The Official Drink</title>
+  <meta name="description" content="Sprite × Tito's Vodka: a love story. Learn the sacred formula and dial in your perfect Spritos."/>
+  <meta name="theme-color" content="#0a0f0a"/>
+  <link rel="canonical" href="https://spritos.com/"/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="SPRITOS"/>
+  <meta property="og:url" content="https://spritos.com/"/>
+  <meta property="og:title" content="SPRITOS — The Official Drink"/>
+  <meta property="og:description" content="Sprite × Tito's Vodka: a love story. What's your golden ratio?"/>
+  <meta property="og:image" content="https://spritos.com/og.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="The SPRITOS logo beside a tall, fizzy glass with a lime wedge on the rim"/>
+  <meta name="twitter:card" content="summary_large_image"/>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -74,13 +89,15 @@
 
     .hero-bg-ring {
       position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
       border-radius: 50%;
       border: 1px solid rgba(184,245,66,0.08);
       animation: pulse-ring 6s ease-in-out infinite;
     }
     @keyframes pulse-ring {
-      0%, 100% { transform: scale(1); opacity: 0.5; }
-      50% { transform: scale(1.05); opacity: 1; }
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+      50% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
     }
 
     .tag {
@@ -185,13 +202,9 @@
       margin-bottom: 20px;
     }
 
-    /* ── FORCE DARK BACKGROUNDS ── */
+    /* ── FORCE DARK BACKGROUND ──
+       Only on the page itself: a background on a section would hide the bubbles. */
     html { background-color: #0a0f0a; }
-    .hero { background-color: #0a0f0a; }
-    section { background-color: #0a0f0a; }
-    .manifesto { background-color: #0a0f0a; }
-    .ratio-section { background-color: #0a0f0a; }
-    footer { background-color: #0a0f0a; }
 
     .card {
       background: #1a2a1a;
@@ -237,6 +250,8 @@
 
     /* ── MANIFESTO ── */
     .manifesto {
+      position: relative;
+      z-index: 1;
       text-align: center;
       padding: 100px 8%;
     }
@@ -261,47 +276,104 @@
     }
 
     /* ── RATIO BAR ── */
-    .ratio-section { padding: 60px 5% 100px; max-width: 1100px; margin: 0 auto; }
+    .ratio-section { position: relative; z-index: 1; padding: 60px 5% 100px; max-width: 1100px; margin: 0 auto; }
+    .ratio-layout {
+      display: grid;
+      grid-template-columns: 1fr 170px;
+      gap: 56px;
+      align-items: center;
+    }
     .ratio-label-row {
       display: flex;
       justify-content: space-between;
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(240,255,232,0.75);
+      color: rgba(240,255,232,0.85);
       margin-bottom: 10px;
     }
+    .ratio-control { --sprite: 75%; position: relative; }
     .ratio-bar {
-      height: 52px;
+      height: 56px;
       border-radius: 4px;
       overflow: hidden;
       display: flex;
-      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .ratio-sprite, .ratio-titos {
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.1em;
+      color: var(--dark);
     }
     .ratio-sprite {
+      flex: 0 0 var(--sprite);
       background: linear-gradient(90deg, #00e0c6, #00c5ad);
-      height: 100%;
-      display: flex;
-      align-items: center;
-      padding-left: 18px;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.1rem;
-      letter-spacing: 0.1em;
-      color: var(--dark);
-      transition: width 0.8s ease;
     }
     .ratio-titos {
-      background: linear-gradient(90deg, #b8f542bb, #b8f542);
-      height: 100%;
-      flex: 1;
-      display: flex;
-      align-items: center;
+      flex: 1 1 0;
+      min-width: 0;
       justify-content: flex-end;
-      padding-right: 18px;
+      background: linear-gradient(90deg, #8fbf35, #b8f542);
+    }
+    .ratio-sprite span { padding-left: 18px; }
+    .ratio-titos span { padding-right: 18px; }
+    .ratio-handle {
+      position: absolute;
+      top: -7px; bottom: -7px;
+      left: var(--sprite);
+      width: 12px;
+      margin-left: -6px;
+      border-radius: 6px;
+      background: var(--white);
+      box-shadow: 0 0 0 4px var(--dark);
+      pointer-events: none;
+    }
+    /* Invisible native slider on top. It overhangs by half a thumb each side
+       so the real thumb always lines up with the drawn handle. */
+    .ratio-input {
+      -webkit-appearance: none;
+      appearance: none;
+      position: absolute;
+      top: -8px; left: -16px;
+      width: calc(100% + 32px);
+      height: 72px;
+      opacity: 0;
+      cursor: ew-resize;
+      touch-action: pan-y;
+    }
+    .ratio-input::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 72px; }
+    .ratio-input::-moz-range-thumb { width: 32px; height: 72px; border: 0; }
+    .ratio-input:focus-visible ~ .ratio-handle { box-shadow: 0 0 0 4px var(--dark), 0 0 0 7px var(--lime); }
+
+    .ratio-verdict {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.1rem;
-      letter-spacing: 0.1em;
-      color: var(--dark);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: 0.05em;
+      line-height: 1;
+      color: var(--lime);
+      margin-top: 36px;
+    }
+    .ratio-note {
+      font-size: 0.8rem;
+      line-height: 1.7;
+      color: rgba(240,255,232,0.85);
+      margin-top: 10px;
+      min-height: 3.4em;
+    }
+    .ratio-shots {
+      font-size: 0.75rem;
+      line-height: 1.7;
+      color: rgba(240,255,232,0.65);
+      margin-top: 8px;
+    }
+    .ratio-glass { width: 100%; display: block; }
+    @media (max-width: 700px) {
+      .ratio-layout { grid-template-columns: 1fr; gap: 32px; }
+      .ratio-glass { width: 120px; margin: 0 auto; grid-row: 1; }
     }
 
     /* ── FOOTER ── */
@@ -327,9 +399,9 @@
   <!-- HERO -->
   <div class="hero">
     <!-- background rings -->
-    <div class="hero-bg-ring" style="width:600px;height:600px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
-    <div class="hero-bg-ring" style="width:900px;height:900px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:2s"></div>
-    <div class="hero-bg-ring" style="width:1200px;height:1200px;top:50%;left:50%;transform:translate(-50%,-50%);animation-delay:4s"></div>
+    <div class="hero-bg-ring" style="width:600px;height:600px"></div>
+    <div class="hero-bg-ring" style="width:900px;height:900px;animation-delay:2s"></div>
+    <div class="hero-bg-ring" style="width:1200px;height:1200px;animation-delay:4s"></div>
 
     <div class="tag">Est. Right Now · Official Beverage of Good Times</div>
     <h1>SPRITOS</h1>
@@ -337,29 +409,32 @@
 
     <!-- SVG glass illustration -->
     <svg class="glass-display" viewBox="0 0 200 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- straw (behind the liquid) -->
+      <line x1="138" y1="6" x2="108" y2="296" stroke="rgba(184,245,66,0.7)" stroke-width="5" stroke-linecap="round"/>
       <!-- glass body -->
-      <path d="M40 40 L20 300 Q20 308 30 308 L170 308 Q180 308 180 300 L160 40 Z" fill="rgba(0,224,198,0.06)" stroke="rgba(0,224,198,0.4)" stroke-width="1.5"/>
+      <path d="M24 40 L42 300 Q43 308 52 308 L148 308 Q157 308 158 300 L176 40 Z" fill="rgba(0,224,198,0.06)" stroke="rgba(0,224,198,0.4)" stroke-width="1.5"/>
       <!-- liquid -->
-      <path d="M45 130 L25 300 Q25 305 33 305 L167 305 Q175 305 175 300 L155 130 Z" fill="rgba(0,224,198,0.15)"/>
+      <path d="M32 90 L46 297 Q47 304 54 304 L146 304 Q153 304 154 297 L168 90 Z" fill="rgba(0,224,198,0.18)"/>
       <!-- sprite bubbles in glass -->
       <circle cx="80" cy="250" r="4" fill="rgba(184,245,66,0.5)"/>
       <circle cx="110" cy="220" r="3" fill="rgba(184,245,66,0.4)"/>
-      <circle cx="95" cy="270" r="2.5" fill="rgba(184,245,66,0.35)"/>
-      <circle cx="130" cy="245" r="3.5" fill="rgba(184,245,66,0.45)"/>
-      <circle cx="70" cy="200" r="2" fill="rgba(184,245,66,0.3)"/>
-      <circle cx="120" cy="195" r="4" fill="rgba(184,245,66,0.4)"/>
-      <circle cx="85" cy="165" r="2.5" fill="rgba(184,245,66,0.3)"/>
-      <!-- ice cube 1 -->
-      <rect x="68" y="148" width="34" height="30" rx="4" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
-      <!-- ice cube 2 -->
-      <rect x="105" y="155" width="28" height="26" rx="4" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-      <!-- lime wedge -->
-      <path d="M148 110 Q165 90 175 108 Z" fill="rgba(184,245,66,0.8)" stroke="rgba(184,245,66,1)" stroke-width="1"/>
-      <path d="M148 110 L175 108" stroke="rgba(0,30,0,0.5)" stroke-width="0.8"/>
-      <!-- straw -->
-      <line x1="140" y1="40" x2="155" y2="305" stroke="rgba(184,245,66,0.7)" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="95" cy="275" r="2.5" fill="rgba(184,245,66,0.35)"/>
+      <circle cx="136" cy="245" r="3.5" fill="rgba(184,245,66,0.45)"/>
+      <circle cx="68" cy="200" r="2" fill="rgba(184,245,66,0.3)"/>
+      <circle cx="132" cy="190" r="4" fill="rgba(184,245,66,0.4)"/>
+      <circle cx="85" cy="168" r="2.5" fill="rgba(184,245,66,0.3)"/>
+      <!-- ice cubes -->
+      <rect x="52" y="98" width="36" height="32" rx="4" transform="rotate(-8 70 114)" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.25)"/>
+      <rect x="96" y="104" width="30" height="28" rx="4" transform="rotate(10 111 118)" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.2)"/>
       <!-- rim highlight -->
-      <line x1="40" y1="40" x2="160" y2="40" stroke="rgba(184,245,66,0.4)" stroke-width="1.5"/>
+      <line x1="24" y1="40" x2="176" y2="40" stroke="rgba(184,245,66,0.4)" stroke-width="1.5"/>
+      <!-- lime wheel, sat on the rim -->
+      <g transform="translate(174 40)">
+        <circle r="21" fill="#7fb52a"/>
+        <circle r="17.5" fill="#dcfaa0"/>
+        <circle r="15.5" fill="#b8f542"/>
+        <path d="M0 -16V16M-13.9 -8L13.9 8M-13.9 8L13.9 -8" stroke="#dcfaa0" stroke-width="1.8"/>
+      </g>
     </svg>
 
     <p class="scroll-hint">↓ scroll ↓</p>
@@ -411,15 +486,34 @@
   <!-- RATIO -->
   <div class="ratio-section">
     <p class="section-label" style="font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--teal);margin-bottom:32px;">// The Golden Ratio</p>
-    <div class="ratio-label-row">
-      <span>Sprite (75%)</span>
-      <span>Tito's (25%)</span>
+    <div class="ratio-layout">
+      <div>
+        <div class="ratio-label-row">
+          <span>Sprite (<span id="spritePct">75</span>%)</span>
+          <span>Tito's (<span id="titosPct">25</span>%)</span>
+        </div>
+        <div class="ratio-control" id="ratioControl">
+          <div class="ratio-bar" aria-hidden="true">
+            <div class="ratio-sprite"><span id="spriteName">SPRITE</span></div>
+            <div class="ratio-titos"><span id="titosName">TITO'S</span></div>
+          </div>
+          <input class="ratio-input" id="ratioInput" type="range" min="0" max="100" value="75" autocomplete="off" aria-label="Percentage of Sprite in your Spritos"/>
+          <div class="ratio-handle" aria-hidden="true"></div>
+        </div>
+        <p class="ratio-verdict" id="ratioVerdict">The Golden Ratio</p>
+        <p class="ratio-note" id="ratioNote">Crisp, balanced, legendary. Stop touching it.</p>
+        <p class="ratio-shots">About <span id="ratioShots">2 shots</span> in a 12 oz pour. Drag the bar to experiment.</p>
+      </div>
+      <!-- fills to match the slider: Tito's below, Sprite on top -->
+      <svg class="ratio-glass" viewBox="0 20 200 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs><clipPath id="glassInside"><path d="M29 44 L46 297 Q47 304 54 304 L146 304 Q153 304 154 297 L171 44 Z"/></clipPath></defs>
+        <g clip-path="url(#glassInside)">
+          <rect id="glassSprite" x="20" y="74" width="160" height="172.5" fill="#00e0c6" fill-opacity="0.45"/>
+          <rect id="glassTitos" x="20" y="246.5" width="160" height="57.5" fill="#b8f542" fill-opacity="0.75"/>
+        </g>
+        <path d="M24 40 L42 300 Q43 308 52 308 L148 308 Q157 308 158 300 L176 40 Z" stroke="rgba(0,224,198,0.6)" stroke-width="2"/>
+      </svg>
     </div>
-    <div class="ratio-bar">
-      <div class="ratio-sprite" style="width:75%">SPRITE</div>
-      <div class="ratio-titos">TITO'S</div>
-    </div>
-    <p style="font-size:0.65rem;color:rgba(240,255,232,0.6);letter-spacing:0.15em;text-transform:uppercase;margin-top:14px;">* Adjust to taste. We recommend experimenting freely.</p>
   </div>
 
   <div class="divider"></div>
@@ -452,13 +546,52 @@
         width: ${size}px;
         height: ${size}px;
         left: ${Math.random() * 100}%;
-        background: ${col}0.15)};
-        border: 1px solid ${col}0.3)};
+        background: ${col}0.4);
+        border: 1px solid ${col}0.8);
         animation-duration: ${Math.random() * 10 + 8}s;
         animation-delay: ${Math.random() * 12}s;
       `;
       container.appendChild(b);
     }
+
+    // Ratio slider
+    const $ = id => document.getElementById(id);
+    // First entry whose `min` the Sprite percentage reaches wins.
+    const verdicts = [
+      { min: 100, title: "That's Just Sprite",    note: "Refreshing. Responsible. Not technically a Spritos." },
+      { min: 88,  title: "Basically Sprite",      note: "The Tito's waved from across the room." },
+      { min: 79,  title: "Easy Breezy",           note: "Light, bright, and still making sense at midnight." },
+      { min: 71,  title: "The Golden Ratio",      note: "Crisp, balanced, legendary. Stop touching it." },
+      { min: 60,  title: "Bold Choice",           note: "You said \"generous pour\" and you meant it." },
+      { min: 45,  title: "Call Your Ride",        note: "No, really. Do it now, while you can still find your phone." },
+      { min: 20,  title: "Absolutely Not",        note: "This is a cry for more Sprite. Slide right." },
+      { min: 1,   title: "Sprite-Scented Vodka",  note: "The bubbles have left the building." },
+      { min: 0,   title: "That's Just Vodka",     note: "The love story is over. Please bring back the Sprite." }
+    ];
+    const LIQUID_TOP = 74, LIQUID_BOTTOM = 304;
+
+    function updateRatio() {
+      const sprite = Number($('ratioInput').value);
+      const titos = 100 - sprite;
+      const verdict = verdicts.find(v => sprite >= v.min);
+      const shots = Math.round(12 * titos / 100 / 1.5 * 10) / 10; // 12 oz drink, 1.5 oz shots
+      const split = LIQUID_TOP + (LIQUID_BOTTOM - LIQUID_TOP) * sprite / 100;
+
+      $('ratioControl').style.setProperty('--sprite', sprite + '%');
+      $('spritePct').textContent = sprite;
+      $('titosPct').textContent = titos;
+      $('spriteName').hidden = sprite < 28;
+      $('titosName').hidden = titos < 25;
+      $('ratioVerdict').textContent = verdict.title;
+      $('ratioNote').textContent = verdict.note;
+      $('ratioShots').textContent = `${shots} ${shots === 1 ? 'shot' : 'shots'}`;
+      $('glassSprite').setAttribute('height', split - LIQUID_TOP);
+      $('glassTitos').setAttribute('y', split);
+      $('glassTitos').setAttribute('height', LIQUID_BOTTOM - split);
+      $('ratioInput').setAttribute('aria-valuetext', `${sprite}% Sprite, ${titos}% Tito's: ${verdict.title}`);
+    }
+    $('ratioInput').addEventListener('input', updateRatio);
+    updateRatio();
 
     // Intersection observer for card reveals
     const cards = document.querySelectorAll('.card');
